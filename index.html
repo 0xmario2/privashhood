@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIVASHood — Privacy, Built Into the Hood</title>
+<meta name="description" content="PRIVASHood is a privacy-first community project. Your wallet, your identity, your business.">
+<meta property="og:title" content="PRIVASHood">
+<meta property="og:description" content="Privacy, built into the Hood. Your wallet. Your identity. Your business.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230B0D0E'/><path d='M50 17 76 29v20c0 17-11 27-26 34C35 76 24 66 24 49V29Z' fill='none' stroke='%23B8F135' stroke-width='7'/><circle cx='50' cy='47' r='8' fill='%23B8F135'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D0E;--panel:#121517;--panel2:#171B1E;--line:rgba(255,255,255,.08);--text:#F5F7F2;--muted:#9AA39D;--accent:#B8F135;--accent-dark:#172106;--max:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;transition:.2s}
+.btn-primary{background:var(--accent);color:var(--accent-dark)}
+.btn-primary:hover{transform:translateY(-1px);background:#CBFF4D}
+.btn-outline{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-outline:hover{border-color:rgba(184,241,53,.5)}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,14,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}
+.logo svg{flex:0 0 auto}
+.logo .word b{color:var(--accent);font-weight:700}
+nav.main{display:flex;gap:30px;color:var(--muted);font-size:14px;font-weight:600}
+nav.main a:hover{color:var(--text)}
+.menu-btn{display:none;border:0;background:none;color:#fff;font-size:25px;cursor:pointer}
+@media(max-width:760px){nav.main{display:none;position:absolute;top:72px;left:0;right:0;background:#101315;padding:20px;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}.menu-btn{display:block}header .btn{display:none}}
+/* Hero */
+.hero{padding:84px 0 72px;background:radial-gradient(600px 300px at 15% 0%,rgba(184,241,53,.09),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:56px 0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;background:var(--accent);border-radius:50%;display:block}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-2px;margin:22px 0 20px}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.ca{margin-top:26px;max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px}
+.ca small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ca code{font-size:13px;color:var(--text);word-break:break-all}
+.ca button{margin-left:auto;background:#23282B;color:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;white-space:nowrap}
+/* Visual card */
+.visual{background:linear-gradient(160deg,#181D1F,#0F1213);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.visual-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.pill{font-size:12px;font-weight:800;color:var(--accent);background:rgba(184,241,53,.1);padding:6px 10px;border-radius:999px}
+.shield-big{height:190px;border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(184,241,53,.18),transparent 55%),#101415;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.visual h3{font-family:"Space Grotesk";font-size:22px;margin-top:24px}
+.visual p{color:var(--muted);font-size:14px}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.mini{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mini b{display:block;font-size:18px}.mini span{color:var(--muted);font-size:12px}
+/* Sections */
+section{padding:72px 0}
+.section-head{max-width:680px;margin-bottom:36px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.label{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h2{font-family:"Space Grotesk";font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-1px;margin:10px 0 12px}
+.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card:hover{border-color:rgba(184,241,53,.35)}
+.icon{width:44px;height:44px;border-radius:11px;background:rgba(184,241,53,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card h3{font-size:17px;margin-bottom:8px}.card p{color:var(--muted);font-size:14px}
+.band{background:#0E1112;border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stats b{font-family:"Space Grotesk";display:block;font-size:30px;color:var(--accent)}
+.stats span{color:var(--muted);font-size:13px}
+/* Tokenomics */
+.tok{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+@media(max-width:800px){.tok{grid-template-columns:1fr}}
+.donut{width:250px;height:250px;margin:auto;border-radius:50%;background:conic-gradient(var(--accent) 0 80%,#7C5CFF 80% 95%,#FFB020 95% 100%);display:grid;place-items:center}
+.donut div{width:164px;height:164px;background:var(--bg);border-radius:50%;display:grid;place-items:center;text-align:center}
+.donut b{font-family:"Space Grotesk";font-size:25px;display:block}.donut span{color:var(--muted);font-size:12px}
+.rows{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:20px;padding:17px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.row span{color:var(--muted)}.row b{white-space:nowrap}
+.sq{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+/* Roadmap */
+.timeline{max-width:760px;margin:auto;border-left:1px solid var(--line);padding-left:28px;display:grid;gap:28px}
+.phase{position:relative}.phase:before{content:"";position:absolute;left:-35px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.phase small{color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.phase h3{margin:5px 0}.phase p{color:var(--muted);font-size:14px}
+/* FAQ */
+.faq{max-width:760px;margin:auto}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--muted);font-size:14px;margin-top:10px}
+/* CTA/footer */
+.cta{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:46px 28px;text-align:center}
+.cta p{color:var(--muted);max-width:520px;margin:10px auto 24px}
+footer{padding:34px 0 42px;color:var(--muted);font-size:13px;text-align:center;line-height:1.9}
+footer a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#" aria-label="PRIVASHood">
+      <svg width="34" height="34" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#14181A"/><path d="M50 17 76 29v20c0 17-11 27-26 34C35 76 24 66 24 49V29Z" fill="none" stroke="#B8F135" stroke-width="7"/><circle cx="50" cy="47" r="8" fill="#B8F135"/></svg>
+      <span class="word">PRIVAS<b>Hood</b></span>
+    </a>
+    <nav class="main" id="menu">
+      <a href="#about">About</a><a href="#features">Features</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://x.com/privashoos" target="_blank" rel="noopener">Follow on X</a>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i> Privacy-first community</span>
+      <h1>Privacy, built<br>into the <span>Hood.</span></h1>
+      <p class="lead">PRIVASHood is a community project for people who value control over their wallet, identity, and personal information. Simple idea, serious standard: your business stays yours.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#tokenomics">View tokenomics</a>
+        <a class="btn btn-outline" href="https://x.com/privashoos" target="_blank" rel="noopener">@privashoos on X</a>
+      </div>
+      <div class="ca">
+        <div><small>Contract address</small><code id="caText">To be announced</code></div>
+        <button onclick="copyCA()">Copy</button>
+      </div>
+    </div>
+    <div class="visual" aria-label="PRIVASHood privacy overview">
+      <div class="visual-top"><b>PRIVASHood Shield</b><span class="pill">ACTIVE</span></div>
+      <div class="shield-big">
+        <svg width="104" height="104" viewBox="0 0 100 100"><path d="M50 8 84 22v26c0 22-14 36-34 44C30 84 16 70 16 48V22Z" fill="none" stroke="#B8F135" stroke-width="4"/><path d="M34 50l11 11 22-25" fill="none" stroke="#B8F135" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>Move with confidence</h3>
+      <p>Clear contract information, practical wallet safety, and a community that respects privacy.</p>
+      <div class="mini-stats">
+        <div class="mini"><b>100B</b><span>Total supply</span></div>
+        <div class="mini"><b>TBA</b><span>Contract address</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label">About PRIVASHood</div>
+      <h2>Privacy is not hiding.<br>It is control.</h2>
+      <p>Blockchains are transparent by design. That does not mean your whole life needs to become public entertainment. PRIVASHood promotes safer habits, clearer information, and respect for personal boundaries.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8F135" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Protect what matters</h3><p>Practical guidance around wallets, seed phrases, approvals, and common scams — explained without unnecessary jargon.</p></article>
+      <article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8F135" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Verify before trusting</h3><p>The official contract and announcements belong in one place. Verify the address here and through the official X account before taking action.</p></article>
+      <article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8F135" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 16c2.5.3 5 1.7 5 4"/></svg></div><h3>Community with boundaries</h3><p>No doxxing, no wallet shaming, and no pressure to reveal personal information. Participation should always remain your choice.</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="band"><section style="padding:48px 0"><div class="wrap stats">
+  <div><b>100B</b><span>Total supply</span></div><div><b>80%</b><span>Liquidity pool</span></div><div><b>15%</b><span>Locked vault</span></div><div><b>5%</b><span>Community airdrop</span></div>
+</div></section></div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head center"><div class="label">Principles</div><h2>Built around six simple rules</h2><p>No complicated promises. Just the standards the community can understand and check.</p></div>
+    <div class="cards">
+      <article class="card"><h3>01 — Never share your keys</h3><p>No legitimate team member will ask for a seed phrase or private key. Ever.</p></article>
+      <article class="card"><h3>02 — Use separate wallets</h3><p>Keep long-term holdings separate from experimental mints and daily trading.</p></article>
+      <article class="card"><h3>03 — Check every approval</h3><p>Review token approvals regularly and revoke access you no longer recognise.</p></article>
+      <article class="card"><h3>04 — Verify the contract</h3><p>Compare the full address, character by character, before confirming a swap.</p></article>
+      <article class="card"><h3>05 — Respect other people</h3><p>Do not publish another person's wallet, identity, location, or private messages.</p></article>
+      <article class="card"><h3>06 — Start small</h3><p>Test unfamiliar platforms with a small amount before committing more.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="tokenomics" class="band">
+  <div class="wrap">
+    <div class="section-head"><div class="label">Tokenomics</div><h2>Clear allocation, published upfront</h2><p>These figures are the current website template and should be updated with the final launch configuration before the token goes live.</p></div>
+    <div class="tok">
+      <div class="donut"><div><span><b>100B</b><span>$PRIVAS supply</span></span></div></div>
+      <div class="rows">
+        <div class="row"><span><i class="sq" style="background:#B8F135"></i>Liquidity pool</span><b>80%</b></div>
+        <div class="row"><span><i class="sq" style="background:#7C5CFF"></i>Vault</span><b>15%</b></div>
+        <div class="row"><span><i class="sq" style="background:#FFB020"></i>Community airdrop</span><b>5%</b></div>
+        <div class="row"><span>Total supply</span><b>100,000,000,000</b></div>
+        <div class="row"><span>Contract address</span><b>TBA</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="section-head center"><div class="label">Roadmap</div><h2>A practical path forward</h2></div>
+    <div class="timeline">
+      <div class="phase"><small>Phase 1</small><h3>Foundation</h3><p>Launch the brand, website, and official X account. Publish wallet-safety basics for the first community members.</p></div>
+      <div class="phase"><small>Phase 2</small><h3>Token launch</h3><p>Publish the verified contract address, confirm the final allocation, and open liquidity according to the launch plan.</p></div>
+      <div class="phase"><small>Phase 3</small><h3>Community tools</h3><p>Add simple checklists and educational resources covering approvals, scams, wallet setup, and safe participation.</p></div>
+      <div class="phase"><small>Phase 4</small><h3>Growth</h3><p>Expand partnerships and community initiatives based on what holders actually use and request.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <div class="section-head center"><div class="label">FAQ</div><h2>Common questions</h2></div>
+    <div class="faq">
+      <details><summary>What is PRIVASHood?</summary><p>PRIVASHood is a privacy-first community project focused on wallet safety, personal boundaries, and clear public information.</p></details>
+      <details><summary>What is the official X account?</summary><p>The official account is <a href="https://x.com/privashoos" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@privashoos</a>. Treat announcements from other accounts with caution.</p></details>
+      <details><summary>What is the contract address?</summary><p>It has not been announced yet. When available, it will be published on this website and the official X account.</p></details>
+      <details><summary>Will the team ask for my private key?</summary><p>No. Never share a private key or seed phrase with anyone, including someone claiming to represent PRIVASHood.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap"><div class="cta">
+    <h2>Follow the official account</h2>
+    <p>Launch information, the verified contract address, and community updates will be posted through X first.</p>
+    <a class="btn btn-primary" href="https://x.com/privashoos" target="_blank" rel="noopener">Follow @privashoos</a>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--text)">PRIVASHood</b> — Privacy, built into the Hood.<br>
+    Official X: <a href="https://x.com/privashoos" target="_blank" rel="noopener">@privashoos</a><br>
+    Nothing on this website is financial advice. Always verify the contract address before buying.<br>
+    © 2026 PRIVASHood.
+  </div>
+</footer>
+
+<script>
+var CONTRACT_ADDRESS = ""; // Isi CA resmi setelah launch
+if (CONTRACT_ADDRESS) document.getElementById('caText').textContent = CONTRACT_ADDRESS;
+function copyCA(){
+  if(!CONTRACT_ADDRESS){alert('Contract address belum diumumkan. Cek X resmi @privashoos.');return;}
+  navigator.clipboard.writeText(CONTRACT_ADDRESS).then(function(){alert('Contract address copied.');});
+}
+</script>
+</body>
+</html>
